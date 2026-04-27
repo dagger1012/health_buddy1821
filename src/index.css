@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 2%;
+    --foreground: 210 40% 98%;
+
+    --card: 217 33% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 217 33% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 186 100% 50%;
+    --primary-foreground: 222 47% 2%;
+
+    --secondary: 220 60% 8%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 12%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 160 64% 40%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 347 77% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 20% 16%;
+    --input: 217 20% 16%;
+    --ring: 186 100% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 60% 5%;
+    --sidebar-foreground: 215 20% 65%;
+    --sidebar-primary: 186 100% 50%;
+    --sidebar-primary-foreground: 222 47% 2%;
+    --sidebar-accent: 217 33% 12%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 20% 16%;
+    --sidebar-ring: 186 100% 50%;
+
+    /* Custom tokens */
+    --surface: 217 33% 10%;
+    --surface-glass: 217 33% 8%;
+    --glow-primary: 0 0 40px hsl(186 100% 50% / 0.15);
+    --glow-accent: 0 0 40px hsl(160 64% 40% / 0.15);
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 2%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-card/60 backdrop-blur-xl border border-border/50 rounded-xl;
+  }
+
+  .glass-panel-hover {
+    @apply glass-panel transition-all duration-300;
+  }
+
+  .glass-panel-hover:hover {
+    border-color: hsl(var(--primary) / 0.3);
+    box-shadow: var(--glow-primary);
+  }
+
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+  }
+
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+}
+
+/* Orb animations */
+@keyframes orb-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes orb-breathe {
+  0%, 100% { transform: scale(0.95); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes orb-listening {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.12); }
+  50% { transform: scale(0.96); }
+  75% { transform: scale(1.08); }
+}
+
+@keyframes glow-ring {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+.animate-orb-pulse {
+  animation: orb-pulse 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-orb-breathe {
+  animation: orb-breathe 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-orb-listening {
+  animation: orb-listening 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-glow-ring {
+  animation: glow-ring 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
